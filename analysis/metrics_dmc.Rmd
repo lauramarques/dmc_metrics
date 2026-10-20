@@ -1,8 +1,8 @@
 ---
 title: "Metrics for the Data Management Campus modules"
 output:
-  html_document: default
   pdf_document: default
+  html_document: default
 date: "`r Sys.Date()`"
 ---
 
@@ -50,7 +50,9 @@ source("02_matomo.R")
 
 <br>
 ```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.width=12, fig.height=6, out.width="100%", fig.align="center"}
-fig2 
+fig2_q1
+fig2_q2
+fig2_q3
 ```
 
 <br>
@@ -82,7 +84,9 @@ source("03_google_analytics.R")
 
 <br>
 ```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.width=11, fig.height=6, out.width="95%", fig.align="center"}
-fig3
+fig3_q1
+fig3_q2
+fig3_q3
 ```
 <br>
 
@@ -101,7 +105,9 @@ source("05_zenodo.R")
 <br>
 ```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.width=11, fig.height=6, out.width="95%", fig.align="center"}
 
-fig4
+zenodo_figures_20260505$fig4
+zenodo_figures_20260608$fig4
+zenodo_figures_20261015$fig4
 
 ```
 <br>
@@ -120,7 +126,9 @@ Introductory videos account for the majority of total engagement, whereas module
 
 ```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.width=10, fig.height=8, out.width="90%", fig.align="center"}
 
-fig5
+zenodo_figures_20260505$fig5
+zenodo_figures_20260608$fig5
+zenodo_figures_20261015$fig5
 
 ```
 <br>
@@ -137,7 +145,11 @@ Introductory videos account for the majority of total engagement, whereas module
 
 <br>
 ```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.width=10, fig.height=7, out.width="85%", fig.align="center"}
-fig6
+
+zenodo_figures_20260505$fig6
+zenodo_figures_20260608$fig6
+zenodo_figures_20261015$fig6
+
 ```
 <br>
 

@@ -131,7 +131,7 @@ df_openlearnity_weekly_activity <- df_openlearnity |>
 # define campaign start
 campaign_dates <- tibble(
   module = c("dmp", "documentation", "fair", "licences", "openformats", "organisation", "publishing", "reproducibility", "sensitive", "storage"),
-  campaign_start = as.Date(c("2026-03-23", "2026-06-29", "2026-02-23", "", "", "2026-04-21", "", "", "2026-05-19", ""))
+  campaign_start = as.Date(c("2026-03-23", "2026-06-29", "2026-02-23", "", "", "2026-04-21", "", "", "2026-05-19", "2026-10-01"))
 )
 
 # plot
@@ -193,11 +193,29 @@ ggsave(
 # Number of users per module ----
 
 # Select the time period: 
-# Jan-Mar 2026
 
-df_openlearnity_users <- df_openlearnity |>
+# Jan - Mar 2026
+df_openlearnity_users_q1 <- df_openlearnity |>
   filter(last_login >= as.Date("2026-01-01") &
            last_login <= as.Date("2026-03-31")) |>
+  distinct(id, module,.keep_all = T) |>
+  group_by(module, module_label) |>
+  summarise(total_users = n()) |>
+  ungroup()
+
+# Apr - Jun 2026
+df_openlearnity_users_q2 <- df_openlearnity |>
+  filter(last_login >= as.Date("2026-01-04") &
+           last_login <= as.Date("2026-06-30")) |>
+  distinct(id, module,.keep_all = T) |>
+  group_by(module, module_label) |>
+  summarise(total_users = n()) |>
+  ungroup()
+
+# Jul - Sep 2026
+df_openlearnity_users_q3 <- df_openlearnity |>
+  filter(last_login >= as.Date("2026-01-07") &
+           last_login <= as.Date("2026-09-30")) |>
   distinct(id, module,.keep_all = T) |>
   group_by(module, module_label) |>
   summarise(total_users = n()) |>
