@@ -26,7 +26,7 @@ source("01_openlearnity.R")
 ```
 <br>
 
-##### 1. Number of logged-in users per week for each module in OpenLearnity
+##### 1. Monthly recorded login activity across OpenLearnity modules.
 
 <br>
 ```{r, echo=FALSE, message=FALSE, warning=FALSE, fig.width=10, fig.height=7,out.width="100%", fig.align="center"}
@@ -34,10 +34,11 @@ fig1
 ```
 <br>
 
-Figure 1 shows weekly user activity across modules based on OpenLearnity enrollment data.     
-Blue bars represent the *logged_users_week* variable (number of unique users logging in per module each week).   
-Weekly user activity is generally low, ranging from 0 to about 6 users per week depending on the module, with no strong differences in magnitude over time.   
-Red dashed lines indicate the timing of the marketing campaign, corresponding to the week when the modules were advertised on ETH Campus Channel screens. No systematic change in activity is visible around the campaign period.
+Figure 1 shows monthly user activity across modules based on OpenLearnity enrollment data. Blue bars represent the number of recorded login dates per module and month. 
+
+Data were downloaded weekly, as the platform overwrites users visits with the most recent login. Duplicate records with same user ID, login date and module were removed.
+
+Monthly activity varies across modules, with differences in the number of recorded login dates and their distribution over time. Red dashed lines indicate the start of the marketing campaigns, corresponding to the period when the modules were advertised on ETH Campus Channel screens. No clear systematic increase in recorded login activity is apparent following the campaigns.
 
 \newpage
 

@@ -47,7 +47,7 @@ base_url <- "https://courses.openlearnity.org"
 
 b$Page$navigate(paste0(base_url, "/login"))
 
-cat("👉 Log in manually in the browser\n")
+cat("log in manually in the browser\n")
 readline("Press ENTER after login is complete...")
 
 Sys.sleep(5)
@@ -118,7 +118,7 @@ get_module <- function(module_id) {
     
     if (length(urls) > 0) {
       csv_url <- urls[1]
-      cat("✅ CSV found\n")
+      cat("CSV found\n")
       break
     }
     
@@ -126,7 +126,7 @@ get_module <- function(module_id) {
   }
   
   if (is.null(csv_url)) {
-    warning(paste("❌ No CSV for", module_id))
+    warning(paste("No CSV for", module_id))
     return(NULL)
   }
   
@@ -148,7 +148,7 @@ get_module <- function(module_id) {
   
   write.csv(df, file_path, row.names = FALSE)
   
-  cat("💾 Saved:", file_path, "\n")
+  cat("Saved:", file_path, "\n")
   
   return(df)
 }
