@@ -176,8 +176,8 @@ fig1 <- ggplot(
   ) +
   
   scale_x_date(
-    date_breaks = "2 months",
-    date_labels = "%b\n%Y",
+    date_breaks = "1 month",
+    date_labels = "%b %Y",
     expand = expansion(mult = c(0.02, 0.05))
   ) +
   
@@ -188,16 +188,16 @@ fig1 <- ggplot(
     ncol = 5,
     labeller = labeller(
       module = c(
-        "dmp" = "Writing Data \nManagement Plans",
-        "documentation" = "Data Documentation \nand Metadata",
-        "fair" = "Open Research Data, \nRDM and FAIR",
-        "licences" = "Data and \nCode Licences",
-        "openformats" = "Open Formats \nand Code",
-        "organisation" = "Data Organization \nand Management",
-        "publishing" = "Data Publishing and \nLong-Term Preservation",
-        "reproducibility" = "Reproducibility and \nCode Management",
+        "dmp" = "Writing Data\nManagement Plans",
+        "documentation" = "Data Documentation\nand Metadata",
+        "fair" = "Open Research Data,\nRDM and FAIR",
+        "licences" = "Data and\nCode Licences",
+        "openformats" = "Open Formats\nand Code",
+        "organisation" = "Data Organization\nand Management",
+        "publishing" = "Data Publishing and\nLong-Term Preservation",
+        "reproducibility" = "Reproducibility and\nCode Management",
         "sensitive" = "Sensitive Data",
-        "storage" = "Data Storage, \nBackup and Versioning"
+        "storage" = "Data Storage,\nBackup and Versioning"
       )
     )
   ) +
@@ -209,9 +209,9 @@ fig1 <- ggplot(
   
   labs(
     x = "Month",
-    y = "Number of visits",
+    y = "Number of logged visits",
     caption = paste0(
-      "<b>Selected time period:</b> Jan 2026 onwards.<br>",
+      "<b>Selected time period:</b> January 2026 onwards.<br>",
       "<b>Data source:</b> OpenLearnity.<br>"
     )
   ) +
@@ -221,27 +221,28 @@ fig1 <- ggplot(
   theme(
     legend.position = "bottom",
     
-    # Smaller month labels
     axis.text.x = element_text(
       size = 6,
-      angle = 45,
+      angle = 90,
       hjust = 1,
       vjust = 1
     ),
     
     axis.text.y = element_text(size = 8),
-    strip.text = element_text(size = 10),
-    plot.title = element_text(size = 16),
+    strip.text = element_text(size = 9),
     axis.title = element_text(size = 10),
     
     plot.caption = ggtext::element_markdown(
-      size = 11,
+      size = 9,
       hjust = 0,
       lineheight = 1.3
-    )
+    ),
+    
+    panel.spacing = unit(1, "lines"),
+    panel.grid.minor = element_blank()
   )
 
-fig1 
+fig1
 
 ggsave(
   here::here("figures", "monthly_users_by_module_2026.png"),

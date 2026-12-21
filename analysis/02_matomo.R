@@ -1,11 +1,12 @@
 # This script processes data from Matomo (OpenLearnity), calculates key metrics, and generates corresponding visualizations.
 
-library(tidyverse)
-library(lubridate)
-library(here)
 library(dplyr)
-library(stringr)
+library(tidyr)
 library(ggplot2)
+library(ggtext)
+library(lubridate)
+library(stringr)
+library(here)
 
 # data for this script is manually downloaded from the Matomo platform quaterly.
 
@@ -21,6 +22,7 @@ library(ggplot2)
 matomo_pages_q1 <- read.csv(here("data", "matomo", "matomo_pages_q1.csv"))
 matomo_pages_q2 <- read.csv(here("data", "matomo", "matomo_pages_q2.csv"))
 matomo_pages_q3 <- read.csv(here("data", "matomo", "matomo_pages_q3.csv"))
+matomo_pages_q4 <- read.csv(here("data", "matomo", "matomo_pages_q4.csv"))
 
 pages <- c(
   "/courses/course-v1:open fair data/about",
@@ -98,9 +100,9 @@ matomo_q1_metrics_long <- matomo_q1_metrics |>
 # get data from Openlearnity
 openlearnity_metrics_q1_long <- df_openlearnity_users_q1 |>
   mutate(
-    metric = "total_users",
+    metric = "total_visits",
     metric_label = "Logged users",
-    value = total_users
+    value = total_visits
   ) |>
   rename(module_title = module_label) |>
   select(module_title, metric, metric_label, value)
@@ -127,7 +129,7 @@ fig2 <- ggplot(metrics_ol_matomo_q1,
   scale_y_continuous(labels = scales::label_number(accuracy = 1)) +
   
   scale_fill_manual(values = c(
-    "total_users" = "#7570B3",
+    "total_visits" = "#7570B3",
     "unique_pageviews" = "#1B9E77",
     "engagement_per_entrance" = "#D95F02",
     "bounce_rate" = "#E6AB02"
@@ -156,18 +158,10 @@ fig2 <- ggplot(metrics_ol_matomo_q1,
 
 fig2
 
-
 # Quarterly data ----
-
 
 # Matomo: quarterly analysis ----
 # Data manually downloaded from the Matomo platform quarterly.
-
-library(here)
-library(dplyr)
-library(tidyr)
-library(ggplot2)
-library(ggtext)
 
 # Direct measures:
 # module_title, unique_pageviews, entrances,
@@ -226,22 +220,22 @@ module_order <- c(
 matomo_data <- list(
   q1 = matomo_pages_q1,
   q2 = matomo_pages_q2,
-  q3 = matomo_pages_q3 #,
-  #q4 = matomo_pages_q4
+  q3 = matomo_pages_q3,
+  q4 = matomo_pages_q4
 )
 
 openlearnity_data <- list(
   q1 = df_openlearnity_users_q1,
   q2 = df_openlearnity_users_q2,
-  q3 = df_openlearnity_users_q3#,
-  #q4 = df_openlearnity_users_q4
+  q3 = df_openlearnity_users_q3,
+  q4 = df_openlearnity_users_q4
 )
 
 quarter_periods <- c(
   q1 = "Jan-Mar 2026",
   q2 = "Apr-Jun 2026",
-  q3 = "Jul-Sep 2026"#,
-  #q4 = "Oct-Dec 2026"
+  q3 = "Jul-Sep 2026",
+  q4 = "Oct-Dec 2026"
 )
 
 # Function to process and plot one quarter ----
@@ -254,15 +248,15 @@ make_quarter_plot <- function(quarter) {
     mutate(
       Label = unname(module_map[Label])
     ) |>
-    rename(
-      module_title = Label,
-      unique_pageviews = Unique.Pageviews,
-      pageviews = Pageviews,
-      total_time_spent =
-        Total.time.spent.by.visitors..in.seconds.,
-      entrances = Entrances,
-      bounces = Bounces,
-      actions_after_entry = Actions.after.entering.here
+    group_by(module_title = Label) |>
+    summarise(
+      unique_pageviews = sum(Unique.Pageviews, na.rm = TRUE),
+      pageviews = sum(Pageviews, na.rm = TRUE),
+      total_time_spent = sum(Total.time.spent.by.visitors..in.seconds., na.rm = TRUE),
+      entrances = sum(Entrances, na.rm = TRUE),
+      bounces = sum(Bounces, na.rm = TRUE),
+      actions_after_entry = sum(Actions.after.entering.here, na.rm = TRUE),
+      .groups = "drop"
     ) |>
     mutate(
       engagement_per_entrance = if_else(
@@ -306,9 +300,9 @@ make_quarter_plot <- function(quarter) {
   # Process OpenLearnity data
   openlearnity_long <- openlearnity_data[[quarter]] |>
     mutate(
-      metric = "total_users",
-      metric_label = "Logged users",
-      value = total_users
+      metric = "total_visits",
+      metric_label = "Logged visits",
+      value = total_visits
     ) |>
     rename(
       module_title = module_label
@@ -329,7 +323,7 @@ make_quarter_plot <- function(quarter) {
       metric_label = factor(
         metric_label,
         levels = c(
-          "Logged users",
+          "Logged visits",
           "Unique pageviews",
           "Engagement per entrance",
           "Bounce rate"
@@ -371,7 +365,7 @@ make_quarter_plot <- function(quarter) {
     
     scale_fill_manual(
       values = c(
-        "total_users" = "#7570B3",
+        "total_visits" = "#7570B3",
         "unique_pageviews" = "#1B9E77",
         "engagement_per_entrance" = "#D95F02",
         "bounce_rate" = "#E6AB02"
@@ -415,7 +409,7 @@ make_quarter_plot <- function(quarter) {
 fig2_q1 <- make_quarter_plot("q1")
 fig2_q2 <- make_quarter_plot("q2")
 fig2_q3 <- make_quarter_plot("q3")
-#fig2_q4 <- make_quarter_plot("q4")
+fig2_q4 <- make_quarter_plot("q4")
 
 # Save plots ----
 # Make sure the figures folder exists first.
@@ -443,3 +437,12 @@ ggsave(
   height = 7,
   dpi = 300
 )
+
+ggsave(
+  here("figures", "matomo_openlearnity_q4.png"),
+  plot = fig2_q4,
+  width = 16,
+  height = 7,
+  dpi = 300
+)
+

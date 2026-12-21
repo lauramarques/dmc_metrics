@@ -54,24 +54,31 @@ source("02_matomo.R")
 fig2_q1
 fig2_q2
 fig2_q3
+fig2_q4
 ```
 
 <br>
 
-Figure 2 shows user behaviour across modules using OpenLearnity user data and Matomo analytics. Four indicators are displayed per module: *logged_users* (Open Learnity enrollment), *unique_pageviews*, *engagement_per_entrance*, and *bounce_rate* (Matomo metrics).    
+Figure 2 shows user behaviour across modules using OpenLearnity user data and Matomo analytics. Four indicators are displayed per module: *logged_visits* (Open Learnity enrollment), *unique_pageviews*, *engagement_per_entrance*, and *bounce_rate* (Matomo metrics).    
 
 The four metrics together describe different dimensions of user behaviour:    
-Logged users represent the number of participants enrolled in each module.       
-Unique pageviews refer to the number of distinct page views of the module’s “About” page (counted once per session).    
-Engagement per entrance is the average number of user interactions after sessions start on the “About” page of a module. This serves as a proxy for content depth and user interest.   
-Bounce rate is the proportion of single-page sessions with no further interaction.   
+**Logged visits** represent the number of distinct recorded user-login visits for each module. Each participant is counted once per recorded login date but may be counted multiple times if they access the module on different dates.
+**Unique pageviews** refer to the number of distinct page views of the module’s “About” page (counted once per session).    
+**Engagement per entrance** is the average number of user interactions after sessions start on the “About” page of a module. This serves as a proxy for content depth and user interest.   
+**Bounce rate** is the proportion of single-page sessions with no further interaction.   
 
-Best-performing module:    
-The Data and Code Licenses module shows the strongest overall engagement in the dataset. It combines a relatively high number of unique pageviews (72) with the highest engagement per entrance (10.1 actions per session), indicating that users interact intensively once they access the content. In addition, it has one of the lowest bounce rates (21%), suggesting strong user retention.   
+Performance:    
+ 
+Q1 (Jan–Mar 2026): Data and Code Licenses leads with the highest unique pageviews (72), highest engagement per entrance (10.1), and a low bounce rate (21%). Writing Data Management Plans shows the weakest engagement profile. Although it receives a moderate number of unique pageviews (34), it has the lowest engagement per entrance (3.87 actions per session), indicating limited interaction once users enter the module. Its bounce rate (40%) is also relatively high, suggesting that a substantial proportion of users leave without further interactions.
 
-Lowest-performing module:    
-The Writing Data Management Plans module shows the weakest engagement profile. Although it receives a moderate number of unique pageviews (34), it has the lowest engagement per entrance (3.87 actions per session), indicating limited interaction once users enter the module. Its bounce rate (40%) is also relatively high, suggesting that a substantial proportion of users leave without further interactions.     
+Q2 (Apr–Jun 2026): Data and Code Licenses maintains the highest engagement per entrance (~16) and lowest bounce rate (~17%), while Data Documentation and Metadata leads in unique pageviews (~65). Sensitive Data is weakest, with the lowest engagement per entrance (~2.5) and low unique pageviews (~13) despite the highest logged visits (~30).
+
+Q3 (Jul–Sep 2026): Reproducibility and Code Management leads in depth with the highest engagement per entrance (~17) and a 0% bounce rate, while Data and Code Licenses has the most unique pageviews (~43). Open Research Data, Research Data Management, and FAIR is weakest, recording the lowest engagement per entrance (~1.8) and highest bounce rate (~54%).
+
+Q4 (Oct–Dec 2026): Overall traffic declines. Sensitive Data leads with the highest engagement per entrance (~9.5) and a ~33% bounce rate. Open Formats and Code is weakest, with the lowest logged visits (~12), unique pageviews (~4), engagement per entrance (~1.0), and a 100% bounce rate.
+
 Limitations:  
+
 Data is based on the *About* pages and does not capture complete user journeys across the platform, including navigation through home pages or across modules.  
 The indicators are best interpreted as proxies for interaction intensity rather than direct measures of course progression or learning outcomes.  
 
