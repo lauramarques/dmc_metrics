@@ -95,6 +95,7 @@ source("03_google_analytics.R")
 fig3_q1
 fig3_q2
 fig3_q3
+fig3_q4
 ```
 <br>
 

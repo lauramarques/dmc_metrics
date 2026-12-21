@@ -25,6 +25,7 @@ original_files <- list.files(
   full.names = TRUE
 )
 
+
 # rename files
 renames <- c(
   "data_management_plan_student_profile_info_" = "dmp_",
@@ -118,7 +119,6 @@ df_openlearnity <- files |>
     )
   )
 
-
 # Monthly visits ----
 
 df_openlearnity_monthly_visits <- df_openlearnity |>
@@ -153,7 +153,7 @@ campaign_dates <- tibble(
 # Monthly plot ----
 
 fig1 <- ggplot(
-  df_openlearnity_monthly_activity |>
+  df_openlearnity_monthly_visits |>
     filter(month >= as.Date("2026-01-01")),
   aes(x = month, y = n_visits)
 ) +
@@ -340,3 +340,4 @@ df_openlearnity_users_q4 <- df_openlearnity |>
     .groups = "drop"
   ) 
 df_openlearnity_users_q4
+
