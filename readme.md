@@ -4,7 +4,7 @@
 https://github.com/lauramarques/dmc_metrics.git
 
 ## Overview
-The repository contains the scripts to process data from Open Learnity, Matomo, Google Analytics (ORD Portal) and Zenodo, to calculate key metrics and to visualize outputs. 
+The repository contains the scripts to process data from OpenLearnity, Matomo, Google Analytics (ORD Portal) and Zenodo, to calculate key metrics and to visualize outputs. 
 
 ## Contents
 - analysis/

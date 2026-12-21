@@ -1,8 +1,8 @@
 ---
 title: "Metrics for the Data Management Campus modules"
 output:
-  pdf_document: default
   html_document: default
+  pdf_document: default
 date: "`r Sys.Date()`"
 ---
 
@@ -117,6 +117,7 @@ source("05_zenodo.R")
 zenodo_figures_20260505$fig4
 zenodo_figures_20260608$fig4
 zenodo_figures_20261015$fig4
+zenodo_figures_20261221$fig4
 
 ```
 <br>
@@ -138,6 +139,7 @@ Introductory videos account for the majority of total engagement, whereas module
 zenodo_figures_20260505$fig5
 zenodo_figures_20260608$fig5
 zenodo_figures_20261015$fig5
+zenodo_figures_20261221$fig5
 
 ```
 <br>
@@ -158,6 +160,7 @@ Introductory videos account for the majority of total engagement, whereas module
 zenodo_figures_20260505$fig6
 zenodo_figures_20260608$fig6
 zenodo_figures_20261015$fig6
+zenodo_figures_20261221$fig6
 
 ```
 <br>

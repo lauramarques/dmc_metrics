@@ -13,198 +13,7 @@ library(ggplot2)
 zenodo_downloads_20260505 <- read.csv(here("data", "zenodo", "zenodo_downloads_05-05-2026.csv"))
 zenodo_downloads_20260608 <- read.csv(here("data", "zenodo", "zenodo_downloads_08-06-2026.csv"))
 zenodo_downloads_20261015 <- read.csv(here("data", "zenodo", "zenodo_downloads_15-10-2026.csv"))
-
-df_zenodo <- zenodo_downloads_20260505 |>
-  filter(
-    str_starts(title, regex("Module", ignore_case = TRUE)) |
-      str_starts(title, regex("Case study", ignore_case = TRUE)) |
-      str_starts(title, regex("Introduction Video", ignore_case = TRUE))
-  ) |>
-  mutate(
-    resource_group = case_when(
-      str_starts(title, "Module") ~ "module",
-      str_starts(title, "Case study") ~ "case_study",
-      str_starts(title, "Introduction Video") ~ "intro_video",
-      TRUE ~ NA_character_
-    )
-  ) |>
-  filter(!is.na(resource_group)) |>
-  mutate(
-    resource_name = case_when(
-      resource_group == "module" ~ str_extract(title, '(?<=Module \\").+?(?=\\")'),
-      resource_group == "case_study" ~ str_remove(title, "^Case study animated video for learning module about "),
-      resource_group == "intro_video" ~ str_remove(title, "^Introduction Video to "),
-      TRUE ~ NA_character_
-    ),
-    resource_name = case_when(
-      resource_name == "Data Management Plan" ~ "Writing Data Management Plans",
-      resource_name == "Data Publication and Preservation" ~ "Data Publishing and Long-Term Preservation",
-      resource_name == "Open Data, FAIR, and Research Data Management" ~ "Open Research Data, Research Data Management, and FAIR",
-      TRUE ~ resource_name
-    )
-  )
-
-# Prepare data
-df_summary <- df_zenodo |>
-  group_by(resource_name, resource_group) |>
-  summarise(
-    views = sum(views),
-    downloads = sum(downloads),
-    total = views + downloads,
-    .groups = "drop"
-  )
-
-df_long <- df_summary |>
-  pivot_longer(
-    cols = c(views, downloads),
-    names_to = "metric",
-    values_to = "value"
-  )
-
-ggplot(df_long, aes(
-  x = resource_group,
-  y = value,
-  fill = metric
-)) +
-  geom_col(position = "stack", width = 0.5) +
-  scale_x_discrete(labels = c(
-    "module" = "Modules",
-    "intro_video" = "Intro Videos",
-    "case_study" = "Case Studies"
-  )) +
-  scale_fill_discrete(labels = c(
-    views = "Views",
-    downloads = "Downloads"
-  )) +
-  labs(
-    x = "Resource type",
-    y = "Count",
-    title = "Number of views and downloads by resource type in Zenodo",
-    fill = ""
-  ) +
-  theme_minimal() +
-  theme(legend.position = "bottom")
-
-fig4 <- ggplot(df_summary, aes(x = reorder(resource_name, total), 
-                               y = total, fill = resource_group)) +
-  geom_col() +
-  coord_flip() +
-  scale_fill_discrete(labels = c(
-    module = "Modules",
-    intro_video = "Intro Videos",
-    case_study = "Case Studies"
-  )) +
-  labs(
-    x = "Module",
-    y = "Total (views + downloads)",
-    fill = "Resource type",
-    caption = "<b>Selected time period:</b> Full record (no temporal filtering).<br>
-       <b>Data source:</b> Zenodo."
-  ) +
-  theme_minimal() +
-  theme(
-    legend.position = "bottom",
-    axis.text.x = element_text(size = 11),
-    axis.text.y = element_text(size = 11),
-    legend.text = element_text(size = 11),
-    plot.title = element_text(size = 14),
-    #plot.caption = element_text(hjust = 0.5, size = 12)     
-    plot.caption = element_markdown(size = 12, hjust = 1, lineheight = 1.3)
-  )
-fig4
-
-custom_labels <- function(x) {
-  ifelse(x == "Open Research Data, Research Data Management, and FAIR",
-         "Open Research Data, Research \nData Management, and FAIR",
-         x)
-}
-
-fig5 <- ggplot(df_long, aes(
-  x = resource_group,
-  y = value,
-  fill = metric
-)) +
-  geom_col(position = "stack", width = 0.3) +   # narrower bars
-  scale_x_discrete(labels = c(
-    "module" = "Modules",
-    "intro_video" = "Intro Videos",
-    "case_study" = "Case Studies"
-  )) +
-  scale_fill_discrete(labels = c(
-    views = "Views",
-    downloads = "Downloads"
-  )) +
-  facet_wrap(~ resource_name, 
-             labeller = labeller(resource_name = custom_labels),
-             scales = "free_x", 
-             ncol = 3) +  # 5 panels per row
-  labs(
-    x = "Resource type",
-    y = "Count",
-    fill = "",
-    caption = "<b>Selected time period:</b> Full record (no temporal filtering).<br>
-       <b>Data source:</b> Zenodo."
-  ) +
-  theme_minimal() +
-  theme(legend.position = "bottom",
-        axis.text.x = element_text(size = 10),
-        axis.text.y = element_text(size = 10),
-        legend.text = element_text(size = 10),
-        plot.title = element_text(size = 14),
-        strip.text = element_text(size = 10),
-        plot.caption = element_markdown(size = 11, hjust = 1, lineheight = 1.3)
-  )
-
-fig5
-
-# Plot other resources ----
-
-df_zenodo_other_resources <- zenodo_downloads_20260505 |>
-  filter(affiliation != "M3")
-
-df_other_summary <- df_zenodo_other_resources |>
-  group_by(title, affiliation) |>
-  summarise(
-    views = sum(views),
-    downloads = sum(downloads),
-    total = views + downloads,
-    .groups = "drop"
-  )
-
-df_other_long <- df_other_summary |>
-  pivot_longer(
-    cols = c(views, downloads),
-    names_to = "metric",
-    values_to = "value"
-  )
-
-fig6 <- ggplot(df_other_long, aes(
-  x = affiliation,
-  y = value,
-  fill = metric
-)) +
-  geom_col(position = "stack", width = 0.3) +   # narrower bars
-  scale_x_discrete(labels = c(
-    "empa" = "EMPA",
-    "eth_library" = "ETH Library",
-    "lib4ri" = "Lib4RI",
-    "psi" = "PSI",
-    "wsl" = "WSL"
-  )) +
-  scale_fill_discrete(labels = c(
-    views = "Views",
-    downloads = "Downloads"
-  )) +
-  labs(
-    x = "Institution",
-    y = "Value",
-    title = "Number of views and downloads submitted by institution in Zenodo",
-    fill = ""
-  ) +
-  theme_minimal() +
-  theme(legend.position = "bottom")
-fig6
-
+zenodo_downloads_20261221 <- read.csv(here("data", "zenodo", "zenodo_downloads_21-12-2026.csv"))
 
 # Quarter data ----
 
@@ -431,7 +240,6 @@ zenodo_figures_20260505 <- generate_zenodo_figures(
   zenodo_downloads_20260505,
   "5 May 2026"
 )
-
 zenodo_figures_20260505$fig4
 zenodo_figures_20260505$fig5
 zenodo_figures_20260505$fig6
@@ -451,3 +259,13 @@ zenodo_figures_20261015 <- generate_zenodo_figures(
 zenodo_figures_20261015$fig4
 zenodo_figures_20261015$fig5
 zenodo_figures_20261015$fig6
+
+zenodo_figures_20261221 <- generate_zenodo_figures(
+  zenodo_downloads_20261221,
+  "21 December 2026"
+)
+zenodo_figures_20261221$fig4
+zenodo_figures_20261221$fig5
+zenodo_figures_20261221$fig6
+
+
